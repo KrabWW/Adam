@@ -34,7 +34,7 @@
             <span>任务列表</span>
             <div class="list-tools">
               <button class="icon-btn" aria-label="展开">⌁</button>
-              <button class="icon-btn" aria-label="筛选">☰</button>
+              <button class="icon-btn" id="fileManageBtn" aria-label="文件管理">☰</button>
             </div>
           </div>
 
@@ -71,8 +71,14 @@
         <footer class="user-row">
           <span class="avatar">●</span>
           <span>用户01467938366</span>
-          <button class="icon-btn">▯</button>
+          <button class="icon-btn" id="mobilePairBtn" aria-label="移动端配对">▯</button>
         </footer>
+
+        <div class="file-menu" id="fileMenu" aria-hidden="true">
+          <button>▧ 添加文件</button>
+          <button>▣ 新建文件夹</button>
+          <button>⟳ 刷新</button>
+        </div>
       </aside>
 
       <main class="main-frame">
@@ -246,6 +252,23 @@
           <button class="soft-btn" data-close="autoModal">取消</button>
           <button class="dark-btn" id="createAuto">创建</button>
         </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="mobileModal" aria-hidden="true">
+      <div class="mobile-card" role="dialog" aria-modal="true" aria-label="SOLO 移动端配对">
+        <button class="close-btn" data-close="mobileModal">×</button>
+        <div class="device-illus" aria-hidden="true">
+          <span class="phone-shape"></span>
+          <span class="laptop-shape"></span>
+          <span class="connect-line"></span>
+        </div>
+        <h2>下载 SOLO 移动端，随时遥控电脑</h2>
+        <p>手机扫描二维码，安装 SOLO 移动端 APP；登录和当前应用相同的账号，完成配对</p>
+        <div class="qr-code" aria-label="二维码示意图">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <button class="dark-btn wide">前往开启移动端控制权限</button>
       </div>
     </div>
 

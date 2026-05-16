@@ -7,6 +7,10 @@ const views = {
 const conversation = document.getElementById("conversation");
 const rightPanel = document.getElementById("rightPanel");
 const pageTitle = document.getElementById("pageTitle");
+const workspaceGrid = document.querySelector(".workspace-grid");
+const fileMenu = document.getElementById("fileMenu");
+const fileManageBtn = document.getElementById("fileManageBtn");
+const mobilePairBtn = document.getElementById("mobilePairBtn");
 
 const skillData = [
   ["支", "alipay-payment-integration", "支付宝支付产品接入最佳实践指南，涵盖从线下到线上的全场景支付。"],
@@ -63,9 +67,18 @@ const taskContent = {
         <p>好的，我将为您生成一份 <strong>DOCX 格式</strong>的全球AI行业市场增长分析报告。让我先规划任务，然后开始研究。</p>
         <section class="task-step">
           <h3><span class="spin-dot"></span>研究全球AI市场近三年（2023-2025）核心数据：市场规模、投资规模、企业数量 〉</h3>
+          <p>现在开始并行研究 AI 市场的核心数据。</p>
+          <div class="agent-substeps">
+            <p><strong>Explore Agent</strong><span>正在搜索网页...</span></p>
+            <p><strong>Explore Agent</strong><span>正在搜索网页...</span></p>
+            <p><strong>Explore Agent</strong><span>已搜索 24 个网页 〉</span></p>
+          </div>
           <table class="mini-table">
             <thead><tr><th>指标</th><th>数据</th><th>来源</th></tr></thead>
-            <tbody><tr><td>2025 全球 AI 市场规模</td><td>约 3910 亿美元</td><td>行业研究报告</td></tr></tbody>
+            <tbody>
+              <tr><td>2025 全球 AI 市场规模</td><td>约 3910 亿美元</td><td>行业研究报告</td></tr>
+              <tr><td>2024 全球私营 AI 投资</td><td>约 1508 亿美元</td><td>AI Index</td></tr>
+            </tbody>
           </table>
         </section>
       </div></div>
@@ -94,7 +107,8 @@ const taskContent = {
         <p>文档配有 3 张示意图和 6 个对比表格，力求通俗易懂。</p>
         <h3>产物汇总</h3>
         <div class="file-card"><span class="word-icon">W</span><div><strong>ReAct论文综述.docx</strong><br /><span class="hint">docx</span></div></div>
-        <p class="done-row">任务完成</p>
+        <div class="done-row">任务完成</div>
+        <div class="feedback-row"><button class="icon-btn">♡</button><button class="icon-btn">♧</button><button class="icon-btn">▢</button><button class="icon-btn">⟳</button></div>
       </div></div>
       ${composer("帮你整理论文综述、编写 PPT、分析 Excel 等日常工作，输出专业级工作成果。")}
     `,
@@ -184,7 +198,7 @@ function marketRight() {
     <div class="right-pad">
       <h3 class="side-title">待办</h3>
       <div class="todo-list">
-        <div class="todo"><span class="circle"></span><span>研究全球AI市场近三年（2023-2025）核心数据</span></div>
+        <div class="todo active"><span class="circle"></span><span>研究全球AI市场近三年（2023-2025）核心数据</span></div>
         <div class="todo"><span class="circle"></span><span>研究AI技术方向与主要应用领域数据</span></div>
         <div class="todo"><span class="circle"></span><span>研究AI市场发展趋势、热点赛道与增长机会</span></div>
         <div class="todo"><span class="circle"></span><span>生成数据可视化图表</span></div>
@@ -198,6 +212,7 @@ function marketRight() {
         <div class="reference-item">▣ Stanford University 2023 AI Index Report</div>
         <div class="reference-item">◎ 2025 年 AI 指数报告，斯坦福.pdf</div>
         <div class="reference-item">◎ What are the development trends of 2025 AI market?</div>
+        <div class="reference-item">◎ What is the role of 2024 US AI startups?</div>
       </div>
     </div>
   `;
@@ -272,7 +287,9 @@ function renderTask(taskName) {
   pageTitle.textContent = task.title;
   conversation.innerHTML = task.html;
   rightPanel.innerHTML = task.right;
+  workspaceGrid.classList.toggle("no-right", task.right.trim() === "");
   document.querySelectorAll(".task-row").forEach((row) => row.classList.toggle("active", row.dataset.task === taskName));
+  closeFloatingMenus();
   bindComposer();
 }
 
@@ -282,6 +299,7 @@ function bindComposer() {
       const form = btn.closest(".composer");
       form.querySelector(".command-menu").classList.toggle("open");
       form.querySelector(".model-menu").classList.remove("open");
+      fileMenu.classList.remove("open");
     });
   });
   document.querySelectorAll(".model-btn").forEach((btn) => {
@@ -289,9 +307,16 @@ function bindComposer() {
       const form = btn.closest(".composer");
       form.querySelector(".model-menu").classList.toggle("open");
       form.querySelector(".command-menu").classList.remove("open");
+      fileMenu.classList.remove("open");
     });
   });
   document.querySelectorAll(".mic-btn").forEach((btn) => btn.addEventListener("click", () => openModal("voiceModal")));
+  document.querySelectorAll(".choice").forEach((choice) => {
+    choice.addEventListener("click", () => {
+      choice.closest(".card-body").querySelectorAll(".choice").forEach((item) => item.classList.remove("active"));
+      choice.classList.add("active");
+    });
+  });
 }
 
 function openModal(id) {
@@ -320,7 +345,36 @@ document.querySelectorAll(".task-row").forEach((row) => {
 });
 
 document.getElementById("toggleRight").addEventListener("click", () => {
-  document.querySelector(".workspace-grid").classList.toggle("no-right");
+  workspaceGrid.classList.toggle("no-right");
+});
+
+function closeFloatingMenus() {
+  fileMenu.classList.remove("open");
+  fileMenu.setAttribute("aria-hidden", "true");
+  document.querySelectorAll(".command-menu.open, .model-menu.open").forEach((menu) => menu.classList.remove("open"));
+}
+
+fileManageBtn.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const wasOpen = fileMenu.classList.contains("open");
+  closeFloatingMenus();
+  fileMenu.classList.toggle("open", !wasOpen);
+  fileMenu.setAttribute("aria-hidden", String(!fileMenu.classList.contains("open")));
+});
+
+fileMenu.addEventListener("click", (event) => {
+  if (event.target.closest("button")) {
+    fileMenu.classList.remove("open");
+    fileMenu.setAttribute("aria-hidden", "true");
+  }
+});
+
+mobilePairBtn.addEventListener("click", () => openModal("mobileModal"));
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".composer") && !event.target.closest("#fileMenu") && !event.target.closest("#fileManageBtn")) {
+    closeFloatingMenus();
+  }
 });
 
 document.querySelectorAll("[data-close]").forEach((button) => {
@@ -346,6 +400,7 @@ document.querySelectorAll("#manualAuto, #chatAuto, .template-card").forEach((nod
 
 document.getElementById("automationMic").addEventListener("click", () => openModal("voiceModal"));
 document.getElementById("createAuto").addEventListener("click", () => closeModal("autoModal"));
+document.getElementById("fromTemplate").addEventListener("click", () => closeModal("autoModal"));
 
 const skillGrid = document.getElementById("skillGrid");
 skillGrid.innerHTML = skillData
@@ -364,6 +419,13 @@ skillGrid.addEventListener("click", (event) => {
   const card = button.closest(".skill-card");
   card.classList.toggle("installed");
   button.textContent = card.classList.contains("installed") ? "✓" : "＋";
+});
+
+document.querySelector(".search-box input").addEventListener("input", (event) => {
+  const keyword = event.target.value.trim().toLowerCase();
+  document.querySelectorAll(".skill-card").forEach((card) => {
+    card.hidden = keyword !== "" && !card.innerText.toLowerCase().includes(keyword);
+  });
 });
 
 setView("workspace");
