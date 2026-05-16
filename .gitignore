@@ -1,0 +1,7 @@
+.DS_Store
+.playwright-mcp/
+.setting.projA/
+*.log
+
+# Local verification artifacts
+solo-mtc-prototype.png
