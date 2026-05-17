@@ -2,6 +2,7 @@
 .playwright-mcp/
 .setting.projA/
 *.log
+.omc/
 
 # Local verification artifacts
 solo-mtc-prototype.png

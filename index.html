@@ -9,99 +9,191 @@
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar">
+      <aside class="sidebar" aria-label="SOLO MTC 侧边栏">
         <header class="brand-row">
-          <div class="traffic">
+          <div class="traffic" aria-hidden="true">
             <span class="dot red"></span>
             <span class="dot yellow"></span>
             <span class="dot green"></span>
           </div>
           <div class="brand-pill">
-            <span class="bot-icon">▣</span>
+            <span class="brand-bot svg-icon" data-icon="bot"></span>
             <strong>MTC</strong>
           </div>
-          <button class="icon-btn slim" aria-label="折叠侧边栏">▥</button>
+          <button class="icon-btn sidebar-toggle" aria-label="折叠侧边栏">
+            <span class="svg-icon" data-icon="panel"></span>
+          </button>
         </header>
 
         <nav class="main-nav" aria-label="主导航">
-          <button class="nav-item" data-view="workspace"><span>⊕</span>新建任务</button>
-          <button class="nav-item" data-view="skills"><span>□</span>技能</button>
-          <button class="nav-item" data-view="automation"><span>◷</span>自动化</button>
+          <button class="nav-item" data-view="workspace">
+            <span class="svg-icon" data-icon="newTask"></span>
+            <span>新建任务</span>
+          </button>
+          <button class="nav-item" data-view="skills">
+            <span class="svg-icon" data-icon="skill"></span>
+            <span>技能</span>
+          </button>
+          <button class="nav-item" data-view="automation">
+            <span class="svg-icon" data-icon="clock"></span>
+            <span>自动化</span>
+          </button>
         </nav>
 
         <section class="task-list" aria-label="任务列表">
           <div class="list-title">
             <span>任务列表</span>
             <div class="list-tools">
-              <button class="icon-btn" aria-label="展开">⌁</button>
-              <button class="icon-btn" id="fileManageBtn" aria-label="文件管理">☰</button>
+              <button class="icon-btn" aria-label="展开任务列表">
+                <span class="svg-icon" data-icon="expand"></span>
+              </button>
+              <button class="icon-btn" id="viewOptionsBtn" aria-label="视图选项">
+                <span class="svg-icon" data-icon="menu"></span>
+              </button>
             </div>
           </div>
 
-          <div class="folder-line">
-            <span>□ 默认</span>
-            <button class="add-btn">+</button>
+          <div class="folder-line open" data-folder="default">
+            <button class="folder-toggle" type="button" data-folder-target="default" aria-expanded="true">
+              <span class="folder-chevron svg-icon" data-icon="chevronDown"></span>
+              <span class="svg-icon" data-icon="folder"></span>
+              <span>默认</span>
+            </button>
+            <button class="add-btn" data-create-folder="default" aria-label="在 默认 中新建任务">
+              <span class="svg-icon" data-icon="plus"></span>
+            </button>
           </div>
 
-          <button class="task-row" data-task="market">
-            <span>分析全球AI市场增长数据</span>
-            <span class="row-status spinner"></span>
-          </button>
-          <button class="task-row active" data-task="paper">
-            <span>论文综述：通俗易懂的结构化文档</span>
-            <span class="row-icon">☷</span>
-          </button>
-          <button class="task-row" data-task="discussion">
-            <span>总结语音讨论内容</span>
-          </button>
-          <button class="task-row" data-task="hello">
-            <span>你好</span>
-          </button>
-
-          <div class="folder-line open">
-            <span>▾ slide</span>
-            <button class="add-btn">+</button>
+          <div class="task-row" role="button" tabindex="0" data-task="market" data-folder="default">
+            <span class="task-name">分析全球AI市场增长数据</span>
+            <span class="task-actions">
+              <span class="row-status spinner" aria-label="运行中"></span>
+              <button class="task-more" type="button" aria-label="更多任务操作"><span class="svg-icon" data-icon="more"></span></button>
+              <span class="row-icon svg-icon" data-icon="listTree"></span>
+            </span>
           </div>
-          <button class="task-row" data-task="slide">
-            <span>整理文件并生成 Excel 清单</span>
-            <span class="row-status spinner muted"></span>
-          </button>
+          <div class="task-row active" role="button" tabindex="0" data-task="paper" data-folder="default">
+            <span class="task-name">论文综述：通俗易懂的结构化文档</span>
+            <span class="task-actions">
+              <button class="task-more" type="button" aria-label="更多任务操作"><span class="svg-icon" data-icon="more"></span></button>
+              <span class="row-icon svg-icon" data-icon="listTree"></span>
+            </span>
+          </div>
+          <div class="task-row" role="button" tabindex="0" data-task="discussion" data-folder="default">
+            <span class="task-name">总结语音讨论内容</span>
+            <span class="task-actions">
+              <button class="task-more" type="button" aria-label="更多任务操作"><span class="svg-icon" data-icon="more"></span></button>
+            </span>
+          </div>
+          <div class="task-row" role="button" tabindex="0" data-task="hello" data-folder="default">
+            <span class="task-name">你好</span>
+            <span class="task-actions">
+              <button class="task-more" type="button" aria-label="更多任务操作"><span class="svg-icon" data-icon="more"></span></button>
+            </span>
+          </div>
+
+          <div class="folder-line open" data-folder="slide">
+            <button class="folder-toggle" type="button" data-folder-target="slide" aria-expanded="true">
+              <span class="folder-chevron svg-icon" data-icon="chevronDown"></span>
+              <span class="svg-icon" data-icon="folder"></span>
+              <span>slide</span>
+            </button>
+            <button class="add-btn" data-create-folder="slide" aria-label="在 slide 中新建任务">
+              <span class="svg-icon" data-icon="plus"></span>
+            </button>
+          </div>
+          <div class="task-row" role="button" tabindex="0" data-task="slide" data-folder="slide">
+            <span class="task-name">整理文件并生成 Excel 清单</span>
+            <span class="task-actions">
+              <span class="row-status spinner muted" aria-label="等待中"></span>
+              <button class="task-more" type="button" aria-label="更多任务操作"><span class="svg-icon" data-icon="more"></span></button>
+              <span class="row-icon svg-icon" data-icon="listTree"></span>
+            </span>
+          </div>
         </section>
 
         <footer class="user-row">
-          <span class="avatar">●</span>
-          <span>用户01467938366</span>
-          <button class="icon-btn" id="mobilePairBtn" aria-label="移动端配对">▯</button>
+          <span class="avatar" aria-hidden="true">
+            <span class="svg-icon" data-icon="user"></span>
+          </span>
+          <span class="user-name">用户01467938366</span>
+          <button class="icon-btn mobile-entry" id="mobilePairBtn" aria-label="移动端配对">
+            <span class="svg-icon" data-icon="phone"></span>
+          </button>
         </footer>
 
-        <div class="file-menu" id="fileMenu" aria-hidden="true">
-          <button>▧ 添加文件</button>
-          <button>▣ 新建文件夹</button>
-          <button>⟳ 刷新</button>
+        <div class="view-options-menu" id="viewOptionsMenu" aria-hidden="true">
+          <p>视图</p>
+          <button class="checked" data-view-mode="grouped">
+            <span class="svg-icon" data-icon="listTree"></span>
+            分组视图
+            <span class="menu-check svg-icon" data-icon="check"></span>
+          </button>
+          <button data-view-mode="list">
+            <span class="svg-icon" data-icon="rows"></span>
+            列表视图
+            <span class="menu-check svg-icon" data-icon="check"></span>
+          </button>
+          <div class="menu-divider"></div>
+          <p>筛选</p>
+          <button>
+            <span class="svg-icon" data-icon="grid"></span>
+            全部
+            <span class="menu-check svg-icon" data-icon="check"></span>
+          </button>
+          <button>
+            <span class="svg-icon" data-icon="cloud"></span>
+            云端
+            <span class="menu-check svg-icon" data-icon="check"></span>
+          </button>
+          <button class="checked">
+            <span class="svg-icon" data-icon="folder"></span>
+            本地
+            <span class="menu-check svg-icon" data-icon="check"></span>
+          </button>
+        </div>
+
+        <div class="task-action-menu" id="taskActionMenu" aria-hidden="true">
+          <button data-action="file">
+            <span class="svg-icon" data-icon="listTree"></span>
+            文件管理
+          </button>
+          <button data-action="rename">
+            <span class="svg-icon" data-icon="rename"></span>
+            重命名
+          </button>
+          <button class="danger" data-action="delete">
+            <span class="svg-icon" data-icon="trash"></span>
+            删除任务
+          </button>
         </div>
       </aside>
 
       <main class="main-frame">
         <section id="workspaceView" class="view workspace-view is-visible">
           <header class="topbar">
-            <div>
+            <div class="title-line">
               <strong id="pageTitle">论文综述：通俗易懂的结构化文档</strong>
-              <span class="folder-mini">□</span>
-              <span class="time">10:45</span>
+              <span class="folder-mini svg-icon" data-icon="folder"></span>
+              <span class="time" id="pageTime">10:45</span>
             </div>
             <div class="top-actions">
-              <button class="icon-btn">⌘</button>
-              <button class="icon-btn" id="toggleRight">☰</button>
+              <button class="icon-btn" aria-label="打开终端">
+                <span class="svg-icon" data-icon="terminal"></span>
+              </button>
+              <button class="icon-btn" id="toggleRight" aria-label="切换右侧面板">
+                <span class="svg-icon" data-icon="sidebarRight"></span>
+              </button>
             </div>
           </header>
 
           <div class="workspace-grid">
-            <section class="conversation" id="conversation"></section>
-            <aside class="right-panel" id="rightPanel"></aside>
+            <section class="conversation" id="conversation" aria-label="任务对话"></section>
+            <aside class="right-panel" id="rightPanel" aria-label="辅助信息"></aside>
           </div>
         </section>
 
-        <section id="automationView" class="view page-view">
+        <section id="automationView" class="view page-view automation-page">
           <div class="page-head">
             <div>
               <h1>自动化</h1>
@@ -109,7 +201,10 @@
             </div>
             <div class="head-actions">
               <button class="soft-btn" id="manualAuto">手动新建</button>
-              <button class="dark-btn" id="chatAuto">⊕ 在对话中创建</button>
+              <button class="dark-btn" id="chatAuto">
+                <span class="svg-icon" data-icon="newTask"></span>
+                在对话中创建
+              </button>
             </div>
           </div>
 
@@ -121,56 +216,61 @@
 
           <div class="template-grid">
             <article class="template-card" data-template="每日 AI 新闻简报">
-              <span class="card-illus ai">AI</span>
+              <span class="template-illus" data-illus="ai"></span>
               <h3>每日 AI 新闻简报</h3>
               <p>每天早上推送 AI 行业热点新闻摘要与趋势分析</p>
             </article>
             <article class="template-card" data-template="品牌舆情监控周报">
-              <span class="card-illus">∞</span>
+              <span class="template-illus" data-illus="loop"></span>
               <h3>品牌舆情监控周报</h3>
-              <p>每周自动抓取品牌社交媒体与社区提及，生成舆情摘要</p>
+              <p>每周自动抓取品牌在社交媒体和社区中的提及与评价，生成舆情摘要</p>
             </article>
             <article class="template-card" data-template="每周竞品动态追踪">
-              <span class="card-illus">✥</span>
+              <span class="template-illus" data-illus="target"></span>
               <h3>每周竞品动态追踪</h3>
               <p>定期追踪竞品的产品更新、社区反馈和重要新闻</p>
             </article>
             <article class="template-card" data-template="股价监控与预警">
-              <span class="card-illus">↗</span>
+              <span class="template-illus" data-illus="chart"></span>
               <h3>股价监控与预警</h3>
               <p>每天追踪关注的股票价格变动，异常波动时自动预警</p>
             </article>
             <article class="template-card" data-template="安全漏洞扫描">
-              <span class="card-illus">⌕</span>
+              <span class="template-illus" data-illus="search"></span>
               <h3>安全漏洞扫描</h3>
               <p>定期扫描代码仓库，发现经过验证的中高危安全漏洞</p>
             </article>
             <article class="template-card" data-template="扫描提交发现 Bug">
-              <span class="card-illus">♙</span>
+              <span class="template-illus" data-illus="bug"></span>
               <h3>扫描提交发现 Bug</h3>
-              <p>分析最近代码提交，发现可能导致严重后果的高危 Bug</p>
+              <p>分析最近的代码提交，发现可能导致严重后果的高危 Bug</p>
             </article>
             <article class="template-card" data-template="补充测试覆盖">
-              <span class="card-illus">◌</span>
+              <span class="template-illus" data-illus="test"></span>
               <h3>补充测试覆盖</h3>
               <p>识别最近变更中缺少测试的高风险代码，自动补充测试</p>
             </article>
             <article class="template-card" data-template="每日变更摘要">
-              <span class="card-illus">▣</span>
+              <span class="template-illus" data-illus="daily"></span>
               <h3>每日变更摘要</h3>
               <p>每天汇总代码仓库的变更情况，生成团队可读的工程日报</p>
             </article>
           </div>
-          <button class="floating-mic" id="automationMic">◉</button>
+          <button class="floating-mic" id="automationMic" aria-label="语音创建自动化">
+            <span class="svg-icon" data-icon="mic"></span>
+          </button>
         </section>
 
-        <section id="skillsView" class="view page-view">
+        <section id="skillsView" class="view page-view skills-page">
           <div class="page-head">
             <div>
               <h1>技能</h1>
               <p>安装和管理技能，扩展 TRAE SOLO 的能力。</p>
             </div>
-            <button class="dark-btn">＋ 上传技能</button>
+            <button class="dark-btn">
+              <span class="svg-icon" data-icon="plus"></span>
+              上传技能
+            </button>
           </div>
 
           <div class="skills-toolbar">
@@ -179,7 +279,7 @@
               <button>已安装</button>
             </div>
             <label class="search-box">
-              <span>⌕</span>
+              <span class="svg-icon" data-icon="search"></span>
               <input type="search" placeholder="搜索" />
             </label>
           </div>
@@ -201,14 +301,25 @@
 
     <div class="modal-backdrop" id="voiceModal" aria-hidden="true">
       <div class="voice-card" role="dialog" aria-modal="true" aria-label="语音输入">
-        <button class="close-btn" data-close="voiceModal">×</button>
-        <button class="icon-btn voice-log">▤</button>
-        <div class="voice-time">00:05</div>
+        <div class="voice-top">
+          <span></span>
+          <span class="voice-time">00:05</span>
+          <div class="voice-actions">
+            <button class="icon-btn" aria-label="查看语音记录">
+              <span class="svg-icon" data-icon="record"></span>
+            </button>
+            <button class="icon-btn close-btn" data-close="voiceModal" aria-label="关闭语音输入">
+              <span class="svg-icon" data-icon="x"></span>
+            </button>
+          </div>
+        </div>
         <div class="voice-orb" aria-hidden="true"></div>
         <p>请说，我在听...</p>
         <div class="voice-controls">
-          <button class="round-btn mic">◉</button>
-          <div class="wave"></div>
+          <button class="round-btn mic" aria-label="麦克风">
+            <span class="svg-icon" data-icon="mic"></span>
+          </button>
+          <div class="wave" aria-hidden="true"></div>
           <button class="round-btn end" data-close="voiceModal">结束</button>
         </div>
       </div>
@@ -216,7 +327,9 @@
 
     <div class="modal-backdrop" id="autoModal" aria-hidden="true">
       <div class="auto-card" role="dialog" aria-modal="true" aria-label="新建自动化任务">
-        <button class="close-btn" data-close="autoModal">×</button>
+        <button class="icon-btn close-btn" data-close="autoModal" aria-label="关闭新建自动化">
+          <span class="svg-icon" data-icon="x"></span>
+        </button>
         <div class="auto-title">
           <h2>新建自动化任务</h2>
           <button class="link-btn" id="fromTemplate">从模板创建</button>
@@ -228,23 +341,43 @@
         <div class="two-col">
           <label>
             <span>触发时间</span>
-            <select>
-              <option>每天</option>
-              <option>每周</option>
-              <option>每月</option>
-            </select>
+            <span class="field-wrap">
+              <select>
+                <option>每天</option>
+                <option>每周</option>
+                <option>每月</option>
+              </select>
+              <span class="svg-icon" data-icon="chevronDown"></span>
+            </span>
           </label>
           <label>
             <span>&nbsp;</span>
-            <input value="09:00" />
+            <span class="field-wrap">
+              <input value="09:00" />
+              <span class="svg-icon" data-icon="clock"></span>
+            </span>
           </label>
         </div>
         <label>
-          <span>你希望 SOLO 做什么？ <small>ⓘ</small></span>
-          <textarea id="autoPrompt" placeholder="帮你整理论文综述、编写 PPT、分析 Excel 等日常工作，输出专业级工作成果。"></textarea>
+          <span>你希望 SOLO 做什么？ <small class="svg-icon" data-icon="info"></small></span>
+          <div class="auto-composer">
+            <textarea id="autoPrompt" placeholder="帮你整理论文综述、编写 PPT、分析 Excel 等日常工作，输出专业级工作成果。"></textarea>
+            <div class="mini-toolbar">
+              <button type="button" class="icon-btn" aria-label="命令">
+                <span class="svg-icon" data-icon="slash"></span>
+              </button>
+              <button type="button" class="icon-btn" aria-label="附件">
+                <span class="svg-icon" data-icon="paperclip"></span>
+              </button>
+              <span class="spacer"></span>
+              <span>SOLO Auto Model</span>
+            </div>
+          </div>
         </label>
         <div class="auto-mode">
-          <span>☁ 云端⌄</span>
+          <span class="cloud"><span class="svg-icon" data-icon="cloud"></span>云端</span>
+          <span class="svg-icon" data-icon="chevronDown"></span>
+          <span class="spacer"></span>
           <span class="mode-pill">MTC</span>
           <span class="mode-pill green">CODE</span>
         </div>
@@ -257,11 +390,16 @@
 
     <div class="modal-backdrop" id="mobileModal" aria-hidden="true">
       <div class="mobile-card" role="dialog" aria-modal="true" aria-label="SOLO 移动端配对">
-        <button class="close-btn" data-close="mobileModal">×</button>
+        <button class="icon-btn close-btn" data-close="mobileModal" aria-label="关闭移动端配对">
+          <span class="svg-icon" data-icon="x"></span>
+        </button>
         <div class="device-illus" aria-hidden="true">
           <span class="phone-shape"></span>
           <span class="laptop-shape"></span>
           <span class="connect-line"></span>
+          <span class="gear-dot">
+            <span class="svg-icon" data-icon="settings"></span>
+          </span>
         </div>
         <h2>下载 SOLO 移动端，随时遥控电脑</h2>
         <p>手机扫描二维码，安装 SOLO 移动端 APP；登录和当前应用相同的账号，完成配对</p>
